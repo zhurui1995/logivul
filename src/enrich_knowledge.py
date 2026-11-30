@@ -119,24 +119,10 @@ def parse_args():
 
 
 def generate_guidance_prompt(item):
-    """
-    利用丰富的现有知识生成高质量的 Verification Guidance
-    """
 
-    # 1. 提取已有信息
-    vul_behavior = item.get("vulnerability_behavior", {})
-
-    # # 从 behavior 中提取细节
-    # cause_desc = vul_behavior.get("specific_code_behavior_causing_vulnerability", "N/A")
-    # trigger = vul_behavior.get("trigger_condition", "N/A")
-    #
-    # solution = item.get("solution", "N/A")
-
-    # 2. 提取代码上下文 (这是关键升级)
     code_before = item.get("code_before_change", "")
     code_after = item.get("code_after_change", "")
 
-    # 提取 Diff 信息 (如果 modified_lines 存在)
     diff_info = ""
     if "modified_lines" in item:
         added = item["modified_lines"].get("added", [])
@@ -151,9 +137,8 @@ CRITICAL GOAL: Generate two independent data payloads (C2 & C5) with high semant
 
 # INPUT DATA ANALYSIS
 You will receive a JSON object containing:
-1.  `vul_behavior`: High-level explanation of the bug.
-2.  `code_before_change` / `code_after_change`: Full context.
-3.  `diff_info`: The exact diff (Added/Deleted).
+1.  `code_before_change` / `code_after_change`: Full context.
+2.  `diff_info`: The exact diff (Added/Deleted).
 
 
 # TRANSFORMATION LOGIC
@@ -242,9 +227,6 @@ Please analyze the following code and generate the JSON output.
 
 ### DATA INPUT
 Vulnerability Context
-- vul_behavior: 
-{vul_behavior}
-
 - `code_before_change`:
 ```c
 {add_line_numbers(code_before)}
@@ -271,7 +253,6 @@ def json_repair(llm_response):
 def parse_llm_response(raw_response):
     separator = "######"
 
-    # 1. 尝试通过分隔符分割
     if separator in raw_response:
         parts = raw_response.split(separator)
         json_part = parts[1].strip()
@@ -283,12 +264,6 @@ def parse_llm_response(raw_response):
 
 
 def augment_item(args, item, output_data):
-    # # 如果已经有 guidance 了，跳过
-    # if "formal_verification" in item:
-    #     with output_lock:
-    #         output_data.append(item)
-    #     return
-
     try:
         prompt = generate_guidance_prompt(item)
         messages = [{"role": "user", "content": prompt}]
@@ -306,13 +281,10 @@ def augment_item(args, item, output_data):
                 time.sleep(1)
 
         if response:
-            # 解析 JSON
             import re
             try:
-                # 尝试直接解析
                 item["formal_verification"] = json.loads(response)
             except json.JSONDecodeError:
-                # 尝试提取 JSON 部分
                 match = re.search(r"\{.*\}", response, re.DOTALL)
                 if match:
                     json_str = match.group(0)
@@ -324,14 +296,12 @@ def augment_item(args, item, output_data):
 
         with output_lock:
             output_data.append(item)
-            # 实时保存 (可选)
             with file_lock:
                 with open(f"{program_path}/output/aug_knowledge4/{args.output_file_name}", "w", encoding="utf8") as f:
                     json.dump(output_data, f, indent=4)
 
     except Exception as e:
         print(f"Error augmenting item {item.get('id')}: {e}")
-        # 出错了也把原数据存回去，防止丢失
         with output_lock:
             output_data.append(item)
 
@@ -524,7 +494,6 @@ if __name__ == "__main__":
 
     output_data = []
 
-    # 使用多线程加速
     from concurrent.futures import ThreadPoolExecutor
 
     print(f"Augmenting {len(data)} items...")
@@ -535,7 +504,6 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(max_workers=args.thread_pool_size) as executor:
         list(tqdm(executor.map(lambda item: augment_item(args, item, output_data), data), total=len(data)))
 
-    # 最终保存
     with open(output_path, "w", encoding="utf8") as f:
         json.dump(output_data, f, indent=4)
     print(f"Saved augmented knowledge to {output_path}")
