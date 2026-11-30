@@ -1,0 +1,27 @@
+这里的train是去重后的
+
+CWE-119: train=173, removed=0, kept=173
+  Functions (before -> after): train=346 -> 346, test=88 -> 88
+CWE-125: train=140, removed=0, kept=140
+  Functions (before -> after): train=280 -> 280, test=70 -> 70
+CWE-200: train=153, removed=0, kept=153
+  Functions (before -> after): train=306 -> 306, test=78 -> 78
+CWE-20: train=182, removed=0, kept=182
+  Functions (before -> after): train=364 -> 364, test=92 -> 92
+CWE-264: train=120, removed=0, kept=120
+  Functions (before -> after): train=240 -> 240, test=62 -> 62
+CWE-362: train=320, removed=0, kept=320
+  Functions (before -> after): train=640 -> 640, test=162 -> 162
+CWE-401: train=101, removed=0, kept=101
+  Functions (before -> after): train=202 -> 202, test=52 -> 52
+CWE-416: train=660, removed=3, kept=657
+  Functions (before -> after): train=1320 -> 1314, test=332 -> 332
+  Removed id=3281, CVE=CVE-2022-1786
+  Removed id=3110, CVE=CVE-2021-39801
+  Removed id=3280, CVE=CVE-2022-1786
+CWE-476: train=281, removed=0, kept=281
+  Functions (before -> after): train=562 -> 562, test=142 -> 142
+CWE-787: train=187, removed=0, kept=187
+  Functions (before -> after): train=374 -> 374, test=94 -> 94
+Total: train=2317, removed=3, kept=2314
+  Functions (before -> after): train=4634 -> 4628, test=1172 -> 1172

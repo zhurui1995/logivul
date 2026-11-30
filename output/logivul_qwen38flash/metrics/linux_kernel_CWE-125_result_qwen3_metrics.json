@@ -1,0 +1,23 @@
+{
+    "true_positive": 16,
+    "false_positive": 4,
+    "false_negative": 19,
+    "true_negative": 31,
+    "precision": 0.71,
+    "recall": 0.6714,
+    "f1": 0.6902,
+    "accuracy": 0.6714,
+    "FN_rate": 0.2714,
+    "FP_rate": 0.0571,
+    "TN_rate": 0.4429,
+    "TP_rate": 0.2286,
+    "pair_total": 35,
+    "pair_right": 14,
+    "pair_1": 2,
+    "pair_0": 17,
+    "pair_wrong": 2,
+    "pair_accuracy": 0.4,
+    "pair_1_rate": 0.0571,
+    "pair_0_rate": 0.4857,
+    "false_pair_rate": 0.0571
+}

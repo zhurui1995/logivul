@@ -1,0 +1,68 @@
+{
+    "c1": {
+        "prompt_tokens": 202829,
+        "completion_tokens": 18325,
+        "total_tokens": 221154,
+        "counter": 78,
+        "elapsed_seconds": 210.75962330016773,
+        "avg_prompt_tokens": 2600.371794871795,
+        "avg_completion_tokens": 234.93589743589743,
+        "avg_total_tokens": 2835.3076923076924,
+        "avg_elapsed_seconds": 2.702046452566253
+    },
+    "c2": {
+        "prompt_tokens": 789232,
+        "completion_tokens": 123058,
+        "total_tokens": 912290,
+        "counter": 171,
+        "elapsed_seconds": 1147.6625945001142,
+        "avg_prompt_tokens": 4615.391812865497,
+        "avg_completion_tokens": 719.6374269005848,
+        "avg_total_tokens": 5335.029239766081,
+        "avg_elapsed_seconds": 6.711477160819381
+    },
+    "c3": {
+        "prompt_tokens": 291747,
+        "completion_tokens": 49066,
+        "total_tokens": 340813,
+        "counter": 87,
+        "elapsed_seconds": 437.3107605999685,
+        "avg_prompt_tokens": 3353.4137931034484,
+        "avg_completion_tokens": 563.9770114942529,
+        "avg_total_tokens": 3917.390804597701,
+        "avg_elapsed_seconds": 5.026560466666305
+    },
+    "c4": {
+        "prompt_tokens": 137160,
+        "completion_tokens": 32900,
+        "total_tokens": 170060,
+        "counter": 47,
+        "elapsed_seconds": 326.2847038999316,
+        "avg_prompt_tokens": 2918.2978723404253,
+        "avg_completion_tokens": 700.0,
+        "avg_total_tokens": 3618.2978723404253,
+        "avg_elapsed_seconds": 6.9422277425517365
+    },
+    "c5": {
+        "prompt_tokens": 205039,
+        "completion_tokens": 62057,
+        "total_tokens": 267096,
+        "counter": 47,
+        "elapsed_seconds": 511.87088980013505,
+        "avg_prompt_tokens": 4362.531914893617,
+        "avg_completion_tokens": 1320.3617021276596,
+        "avg_total_tokens": 5682.893617021276,
+        "avg_elapsed_seconds": 10.890869995747554
+    },
+    "c6": {
+        "prompt_tokens": 171866,
+        "completion_tokens": 55743,
+        "total_tokens": 227609,
+        "counter": 47,
+        "elapsed_seconds": 485.71681990032084,
+        "avg_prompt_tokens": 3656.723404255319,
+        "avg_completion_tokens": 1186.0212765957447,
+        "avg_total_tokens": 4842.744680851064,
+        "avg_elapsed_seconds": 10.334400423411081
+    }
+}
