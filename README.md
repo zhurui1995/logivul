@@ -46,7 +46,7 @@ For DeepSeek, set:
 export DEEPSEEK_API_KEY="your-api-key"
 ```
 
-or set in `os.environ["DEEPSEEK_API_KEY"] = "sk-xxx"` run_logivul.py.
+or set `os.environ["DEEPSEEK_API_KEY"] = "sk-xxx"` in run_logivul.py.
 
 Qwen uses the `DASHSCOPE_API_KEY` environment variable. The example below uses `deepseek-flash`, the identifier used by the experiment launcher. 
 
@@ -70,7 +70,7 @@ python src/logivul.py \
   --summary_model_name deepseek-flash \
   --retrieval_top_k 10 \
   --max_knowledge 3 \
-  --thread_pool_size 40 \
+  --thread_pool_size 10 \
   --retry_times 5 \
   --model_settings "temperature=0.01"
 ```
