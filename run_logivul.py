@@ -12,7 +12,7 @@ print(os.environ["TRAIL_NAME"])
 from src.logivul import main
 
 test_dir = Path("data/test")
-knowledge_dir = Path("output/aug_knowledge5")
+knowledge_dir = Path("output/aug_knowledge")
 output_dir = Path(f"output/{os.environ['TRAIL_NAME']}")
 output_dir.mkdir(parents=True, exist_ok=True)
 
